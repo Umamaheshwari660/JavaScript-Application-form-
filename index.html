@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Application Form</title>
+</head>
+<body>
+  <h2>Application Form</h2>
+
+  <form id="appForm">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="email" id="email"><br><br>
+    Course: 
+    <select id="course">
+      <option value="">--Select--</option>
+      <option value="React">React</option>
+      <option value="JavaScript">JavaScript</option>
+    </select><br><br>
+
+    <button type="button" onclick="submitForm()">Submit</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const course = document.getElementById('course').value;
+
+      if (!name || !email || !course) {
+        document.getElementById('result').innerText = "Please fill all fields!";
+      } else {
+        document.getElementById('result').innerText = 
+          `Thank you ${name}, you applied for ${course} course!`;
+      }
+    }
+  </script>
+</body>
+</html>
